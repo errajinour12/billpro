@@ -10,6 +10,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import com.example.billpro.model.HistoriqueEmploye; // 💡 NOUVEL IMPORT
 
 @RestController
 @RequestMapping("/api/manager/historiques")
@@ -114,5 +115,26 @@ public class ManagerHistoriqueController {
         Page<HistoriqueFacture> historiques =
                 historiqueService.getHistoriqueFacturesByEmploye(employeId, pageable);
         return ResponseEntity.ok(historiques);
+    }
+
+    // ========== HISTORIQUES EMPLOYES PAR LE MANAGER CONNECTÉ ==========
+
+    /**
+     * GET /api/manager/historiques/employes/mes-actions
+     * Récupère l'historique des actions effectuées par le Manager actuellement connecté.
+     */
+    @GetMapping("/employes/mes-actions") // 💡 NOUVEL ENDPOINT
+    public ResponseEntity<Page<HistoriqueEmploye>> getHistoriqueEmployesByCurrentManager(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+
+        Pageable pageable = PageRequest.of(page, size);
+        try {
+            Page<HistoriqueEmploye> historiques =
+                    historiqueService.getHistoriqueEmployesByCurrentManager(pageable);
+            return ResponseEntity.ok(historiques);
+        } catch (SecurityException e) {
+            return ResponseEntity.status(401).build(); // Non autorisé / Non trouvé
+        }
     }
 }

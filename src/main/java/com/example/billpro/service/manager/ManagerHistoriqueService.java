@@ -15,4 +15,5 @@ public interface ManagerHistoriqueService {
     Page<HistoriqueClient> getHistoriqueClientsByEmploye(String employeId, Pageable pageable);
     Page<HistoriqueProduit> getHistoriqueProduitsByEmploye(String employeId, Pageable pageable);
     Page<HistoriqueFacture> getHistoriqueFacturesByEmploye(String employeId, Pageable pageable);
+    Page<HistoriqueEmploye> getHistoriqueEmployesByCurrentManager(Pageable p);
 }
