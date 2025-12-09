@@ -4,6 +4,7 @@ import com.example.billpro.model.HistoriqueClient;
 import com.example.billpro.model.HistoriqueEmploye;
 import com.example.billpro.model.HistoriqueFacture;
 import com.example.billpro.model.HistoriqueProduit;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -36,19 +37,22 @@ public class Employe {
     @Temporal(TemporalType.DATE)
     private Date date_embauche;
 
-
+    @JsonIgnore
     @JsonIgnoreProperties({"employe"})
     @OneToMany(mappedBy = "employe")
     private List<HistoriqueEmploye> historiques = new ArrayList<>();
 
+    @JsonIgnore
     @JsonIgnoreProperties({"employe"})
     @OneToMany(mappedBy = "employe")
     private List<HistoriqueClient> historiquesClients = new ArrayList<>();
 
+    @JsonIgnore
     @JsonIgnoreProperties({"employe"})
     @OneToMany(mappedBy = "employe")
     private List<HistoriqueFacture> historiquesFactures = new ArrayList<>();
 
+    @JsonIgnore
     @JsonIgnoreProperties({"employe"})
     @OneToMany(mappedBy = "employe")
     private List<HistoriqueProduit> historiquesProduits = new ArrayList<>();

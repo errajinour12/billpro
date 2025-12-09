@@ -2,6 +2,7 @@ package com.example.billpro.model;
 
 import com.example.billpro.model.HistoriqueEmploye;
 import com.example.billpro.model.SuperAdmin;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -37,7 +38,7 @@ public class Manager {
     @JoinColumn(name = "super_admin_id")
     private SuperAdmin superAdmin;
 
-
+    @JsonIgnore
     @OneToMany(mappedBy = "manager")
     private List<HistoriqueEmploye> historiquesEmployes = new ArrayList<>();
 

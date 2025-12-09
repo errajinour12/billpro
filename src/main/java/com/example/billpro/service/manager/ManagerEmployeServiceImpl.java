@@ -54,10 +54,13 @@ public class ManagerEmployeServiceImpl implements ManagerEmployeService {
             return (Manager) authentication.getPrincipal();
         }
 
-        // 2. Sinon, utiliser l'ID (le nom d'utilisateur) pour le chercher dans la DB
+        // 2. Sinon, utiliser l'ID (le nom d'utilisateur qui est l'EMAIL) pour le chercher dans la DB
         try {
-            String managerId = authentication.getName();
-            return managerRepository.findById(managerId).orElse(null);
+            // L'email est stocké dans le Principal.getName()
+            String managerEmail = authentication.getName();
+
+            // 💡 CORRECTION : Utiliser findByEmail au lieu de findById
+            return managerRepository.findByEmail(managerEmail).orElse(null);
         } catch (Exception e) {
             return null;
         }
@@ -94,7 +97,7 @@ public class ManagerEmployeServiceImpl implements ManagerEmployeService {
         hist.setDate_operation(new Date());
         hist.setEmploye(saved);
 
-        // Assigner le Manager
+        // Assigner le Manager (Fonctionne maintenant car 'manager' n'est plus null)
         hist.setManager(manager);
 
         historiqueEmployeRepository.save(hist);
